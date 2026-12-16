@@ -41,4 +41,4 @@ python -m pip install "opencv-python-headless>=4.7.0" "PySide6>=6.5.0"
 
 ---
 
-[**Tori Kira** · 作者與其他工具 ↗](https://linktr.ee/tori.kira)
+[**Tori Kira** · 作者與其他工具 ↗](https://link.jc-factory.net/)

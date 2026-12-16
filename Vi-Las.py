@@ -46,7 +46,9 @@ class VideoProcessor(QObject):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowIcon(QApplication.style().standardIcon(QStyle.StandardPixmap.SP_MediaPlay))
+        from pathlib import Path
+        from PySide6.QtGui import QIcon as BrandIcon
+        self.setWindowIcon(BrandIcon(str(Path(__file__).resolve().parent / "docs" / "jc-display.png")))
         self.setWindowTitle("Vi-Las 1.0"); self.setGeometry(100, 100, 1350, 800); self.setAcceptDrops(True)
         self.setup_ui()
         self.thread, self.worker, self.last_video_path = None, None, None
@@ -60,7 +62,7 @@ class MainWindow(QMainWindow):
         top_bar_label = QLabel()
         top_bar_label.setTextFormat(Qt.TextFormat.RichText)
         top_bar_label.setOpenExternalLinks(True)
-        top_bar_label.setText('<a href="https://linktr.ee/tori.kira" style="color: #FFFFFF; text-decoration: none;">https://linktr.ee/tori.kira</a>')
+        top_bar_label.setText('<a href="https://link.jc-factory.net/" style="color: #FFFFFF; text-decoration: none;">https://link.jc-factory.net/</a>')
         top_bar_label.setFixedHeight(25)
         top_bar_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         top_bar_label.setStyleSheet("border-bottom: 1px solid #333; padding-right: 12px;")
