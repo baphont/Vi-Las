@@ -6,9 +6,15 @@
 
 做 AI 影片接續時，最後一幀剛好眨眼了？把短片拖進 Vi-Las，就能把片尾的畫面攤開來看，**一次挑出幾張合適的圖片，留作下一段的起始圖。** 不必另外開剪輯軟體逐格截圖。
 
-**[舊版 Vi-Las.exe ↗](https://drive.google.com/file/d/1gkMfHIGQtZiiHUHyLMuLkeaMTN4CJfkK/view?usp=drive_link)**　·　Windows　·　Google Drive（需存取權）
+**[下載 Vi-Las 原始碼](https://github.com/baphont/Vi-Las/archive/refs/heads/main.zip)**
 
-目前的 JC.WORK 介面請由下方的原始碼啟動。
+## 無標題列介面
+
+拖曳頂端空白處移動視窗，雙擊可最大化或還原。右鍵開啟視窗選單，按右上角 × 關閉。左下角可切換配色。
+
+| 深色 · 原配色 | 淺色 · 焙茶 |
+| --- | --- |
+| ![Vi-Las dark](docs/preview-dark.png) | ![Vi-Las light](docs/preview-light.png) |
 
 ## 從片尾挑出想要的那一張
 

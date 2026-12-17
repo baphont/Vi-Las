@@ -51,6 +51,8 @@ class MainWindow(QMainWindow):
         self.setWindowIcon(BrandIcon(str(Path(__file__).resolve().parent / "docs" / "jc-display.png")))
         self.setWindowTitle("Vi-Las｜JC.WORK"); self.setGeometry(100, 100, 1350, 800); self.setAcceptDrops(True)
         self.setup_ui()
+        from jc_theme import install
+        install(self,"Vi-Las")
         self.thread, self.worker, self.last_video_path = None, None, None
         self.all_thumbnail_data = []
 
@@ -59,19 +61,6 @@ class MainWindow(QMainWindow):
         central_widget = QWidget(); self.setCentralWidget(central_widget)
         main_layout = QVBoxLayout(central_widget)
 
-        top_bar_label = QLabel()
-        from base64 import b64encode
-        badge = b64encode((Path(__file__).resolve().parent / "docs" / "jc-display.png").read_bytes()).decode("ascii")
-        top_bar_label.setTextFormat(Qt.TextFormat.RichText)
-        top_bar_label.setOpenExternalLinks(True)
-        top_bar_label.setText(
-            f'<a href="https://link.jc-factory.net/" style="color:#FFB586;text-decoration:none">'
-            f'<img src="data:image/png;base64,{badge}" width="26" height="26" valign="middle"/>　JC.WORK ↗</a>')
-        top_bar_label.setMinimumHeight(34)
-        top_bar_label.setFixedHeight(36)
-        top_bar_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
-        top_bar_label.setStyleSheet("border-bottom: 1px solid #333; padding-right: 12px;")
-        main_layout.addWidget(top_bar_label)
 
         content_panel = QFrame(); main_layout.addWidget(content_panel, 1)
         control_panel = QFrame(); control_panel.setFixedHeight(45); control_panel.setStyleSheet("padding-top: 5px;"); main_layout.addWidget(control_panel)
