@@ -1,10 +1,14 @@
-# Vi-Las ｜ 影片尾幀擷取
+# Vi-Las｜JC.WORK
+
+影片尾幀擷取
 
 ![Vi-Las 影片尾幀擷取](docs/vi-banner.svg)
 
 做 AI 影片接續時，最後一幀剛好眨眼了？把短片拖進 Vi-Las，就能把片尾的畫面攤開來看，**一次挑出幾張合適的圖片，留作下一段的起始圖。** 不必另外開剪輯軟體逐格截圖。
 
-**[下載 Vi-Las.exe ↗](https://drive.google.com/file/d/1gkMfHIGQtZiiHUHyLMuLkeaMTN4CJfkK/view?usp=drive_link)**　·　Windows　·　Google Drive（需存取權）
+**[舊版 Vi-Las.exe ↗](https://drive.google.com/file/d/1gkMfHIGQtZiiHUHyLMuLkeaMTN4CJfkK/view?usp=drive_link)**　·　Windows　·　Google Drive（需存取權）
+
+目前的 JC.WORK 介面請由下方的原始碼啟動。
 
 ## 從片尾挑出想要的那一張
 

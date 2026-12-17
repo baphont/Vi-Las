@@ -1,3 +1,4 @@
+from pathlib import Path
 import sys
 import os
 import cv2
@@ -46,10 +47,9 @@ class VideoProcessor(QObject):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        from pathlib import Path
         from PySide6.QtGui import QIcon as BrandIcon
         self.setWindowIcon(BrandIcon(str(Path(__file__).resolve().parent / "docs" / "jc-display.png")))
-        self.setWindowTitle("Vi-Las 1.0"); self.setGeometry(100, 100, 1350, 800); self.setAcceptDrops(True)
+        self.setWindowTitle("Vi-Las｜JC.WORK"); self.setGeometry(100, 100, 1350, 800); self.setAcceptDrops(True)
         self.setup_ui()
         self.thread, self.worker, self.last_video_path = None, None, None
         self.all_thumbnail_data = []
@@ -60,10 +60,15 @@ class MainWindow(QMainWindow):
         main_layout = QVBoxLayout(central_widget)
 
         top_bar_label = QLabel()
+        from base64 import b64encode
+        badge = b64encode((Path(__file__).resolve().parent / "docs" / "jc-display.png").read_bytes()).decode("ascii")
         top_bar_label.setTextFormat(Qt.TextFormat.RichText)
         top_bar_label.setOpenExternalLinks(True)
-        top_bar_label.setText('<a href="https://link.jc-factory.net/" style="color: #FFFFFF; text-decoration: none;">https://link.jc-factory.net/</a>')
-        top_bar_label.setFixedHeight(25)
+        top_bar_label.setText(
+            f'<a href="https://link.jc-factory.net/" style="color:#FFB586;text-decoration:none">'
+            f'<img src="data:image/png;base64,{badge}" width="26" height="26" valign="middle"/>　JC.WORK ↗</a>')
+        top_bar_label.setMinimumHeight(34)
+        top_bar_label.setFixedHeight(36)
         top_bar_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
         top_bar_label.setStyleSheet("border-bottom: 1px solid #333; padding-right: 12px;")
         main_layout.addWidget(top_bar_label)
