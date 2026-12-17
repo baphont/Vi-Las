@@ -1,10 +1,14 @@
+**繁體中文（台灣）** · [English (US)](README.en-US.md) · [日本語](README.ja-JP.md)
+
 # Vi-Las｜JC.WORK
 
 影片尾幀擷取
 
+啟動時會依系統的顯示語言選用繁體中文（台灣）、美式英文或日文，其他語言使用英文。
+
 ![Vi-Las 影片尾幀擷取](docs/vi-banner.svg)
 
-做 AI 影片接續時，最後一幀剛好眨眼了？把短片拖進 Vi-Las，就能把片尾的畫面攤開來看，**一次挑出幾張合適的圖片，留作下一段的起始圖。** 不必另外開剪輯軟體逐格截圖。
+把短片拖進 Vi-Las，就能並排比較片尾的畫面。如果最後一幀剛好眨眼，可以往前挑幾張，一次存成圖片，留作下一段影片的起始圖。
 
 **[下載 Vi-Las 原始碼](https://github.com/baphont/Vi-Las/archive/refs/heads/main.zip)**
 
@@ -47,7 +51,7 @@ python -m pip install "opencv-python-headless>=4.7.0" "PySide6>=6.5.0"
 
 </details>
 
-建議先用 30 秒內的短片。Windows 開啟 EXE 時可能顯示安全提示，請先確認檔案來源。有問題可從程式右上角的作者連結詢問。
+建議先用 30 秒內的短片。Windows 開啟 EXE 時可能顯示安全提示，請先確認檔案來源。有問題可從程式右下角的 JC.WORK 連結詢問。
 
 ---
 

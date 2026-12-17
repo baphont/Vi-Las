@@ -1,3 +1,4 @@
+from jc_i18n import msg as ui_text, tr
 from pathlib import Path
 import sys
 import os
@@ -26,7 +27,7 @@ class VideoProcessor(QObject):
     def run(self):
         try:
             cap = cv2.VideoCapture(self.video_path)
-            if not cap.isOpened(): raise Exception("無法開啟影片")
+            if not cap.isOpened(): raise Exception(ui_text('無法開啟影片'))
             original_width = int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)); original_height = int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT))
             aspect_ratio = original_height / original_width if original_width > 0 else 1.0
             total_frames = int(cap.get(cv2.CAP_PROP_FRAME_COUNT)); start_frame = max(0, total_frames - self.frame_count_to_get)
@@ -70,21 +71,21 @@ class MainWindow(QMainWindow):
         self.list_widget.itemClicked.connect(self.on_item_clicked)
         self.list_widget.setSelectionMode(QListWidget.SelectionMode.MultiSelection)
         content_layout.addWidget(self.list_widget, 7)
-        self.preview_label = QLabel("拖曳影片檔案至此以開始(全域皆可)\n輸出圖檔會以幀數自動命名\n若有問題可從右上連結詢問"); self.preview_label.setAlignment(Qt.AlignmentFlag.AlignCenter); self.preview_label.setMinimumWidth(500); self.preview_label.setStyleSheet("border-left: 1px solid #333;"); content_layout.addWidget(self.preview_label, 3)
+        self.preview_label = QLabel(ui_text('拖曳影片檔案至此以開始(全域皆可)\n輸出圖檔會以幀數自動命名\n若有問題可從下方連結詢問')); self.preview_label.setAlignment(Qt.AlignmentFlag.AlignCenter); self.preview_label.setMinimumWidth(500); self.preview_label.setStyleSheet("border-left: 1px solid #333;"); content_layout.addWidget(self.preview_label, 3)
         control_layout = QHBoxLayout(control_panel); control_layout.setContentsMargins(10,0,10,0)
-        self.status_label = QLabel("準備就緒"); control_layout.addWidget(self.status_label)
-        self.selection_label = QLabel("已選取 0 張"); control_layout.addWidget(self.selection_label)
+        self.status_label = QLabel(ui_text('準備就緒')); control_layout.addWidget(self.status_label)
+        self.selection_label = QLabel(ui_text('已選取 0 張')); control_layout.addWidget(self.selection_label)
         control_layout.addStretch(1)
         frame_count_layout = QHBoxLayout(); control_layout.addLayout(frame_count_layout)
-        frame_count_layout.addWidget(QLabel("擷取倒數")); self.frame_count_input = QLineEdit("30"); self.frame_count_input.setFixedWidth(40); frame_count_layout.addWidget(self.frame_count_input); frame_count_layout.addWidget(QLabel("幀"))
-        self.refresh_btn = QPushButton("刷新"); self.refresh_btn.clicked.connect(self.refresh_frames); frame_count_layout.addWidget(self.refresh_btn)
-        self.sort_asc_radio = QRadioButton("順向"); self.sort_desc_radio = QRadioButton("逆向"); self.sort_desc_radio.setChecked(True)
+        frame_count_layout.addWidget(QLabel(ui_text('擷取倒數'))); self.frame_count_input = QLineEdit("30"); self.frame_count_input.setFixedWidth(40); frame_count_layout.addWidget(self.frame_count_input); frame_count_layout.addWidget(QLabel(ui_text('幀')))
+        self.refresh_btn = QPushButton(ui_text('刷新')); self.refresh_btn.clicked.connect(self.refresh_frames); frame_count_layout.addWidget(self.refresh_btn)
+        self.sort_asc_radio = QRadioButton(ui_text('順向')); self.sort_desc_radio = QRadioButton(ui_text('逆向')); self.sort_desc_radio.setChecked(True)
         self.sort_btn_group = QButtonGroup(); self.sort_btn_group.addButton(self.sort_asc_radio, 1); self.sort_btn_group.addButton(self.sort_desc_radio, 2)
         control_layout.addWidget(self.sort_asc_radio); control_layout.addWidget(self.sort_desc_radio)
         self.sort_btn_group.buttonClicked.connect(self.refresh_grid_display)
-        control_layout.addWidget(QLabel("每列張數")); self.column_slider = QSlider(Qt.Orientation.Horizontal); self.column_slider.setRange(1, 6); self.column_slider.setValue(2); self.column_slider.setFixedWidth(100); self.column_slider.valueChanged.connect(self.refresh_grid_display); control_layout.addWidget(self.column_slider)
-        self.deselect_btn = QPushButton("取消全選"); self.deselect_btn.clicked.connect(self.deselect_all); control_layout.addWidget(self.deselect_btn)
-        self.export_btn = QPushButton("儲存選取"); self.export_btn.clicked.connect(self.export_selected); control_layout.addWidget(self.export_btn)
+        control_layout.addWidget(QLabel(ui_text('每列張數'))); self.column_slider = QSlider(Qt.Orientation.Horizontal); self.column_slider.setRange(1, 6); self.column_slider.setValue(2); self.column_slider.setFixedWidth(100); self.column_slider.valueChanged.connect(self.refresh_grid_display); control_layout.addWidget(self.column_slider)
+        self.deselect_btn = QPushButton(ui_text('取消全選')); self.deselect_btn.clicked.connect(self.deselect_all); control_layout.addWidget(self.deselect_btn)
+        self.export_btn = QPushButton(ui_text('儲存選取')); self.export_btn.clicked.connect(self.export_selected); control_layout.addWidget(self.export_btn)
         self.statusBar().hide()
 
     @Slot(QListWidgetItem)
@@ -106,14 +107,14 @@ class MainWindow(QMainWindow):
     @Slot()
     def refresh_frames(self):
         if self.last_video_path: self.process_file(self.last_video_path)
-        else: self.status_label.setText("錯誤: 請先拖曳一個影片檔案")
+        else: self.status_label.setText(ui_text('錯誤: 請先拖曳一個影片檔案'))
 
     def process_file(self, file_path):
         if self.thread and self.thread.isRunning(): self.worker.stop(); self.thread.quit(); self.thread.wait()
         self.list_widget.clear(); self.all_thumbnail_data = []
-        self.status_label.setText("處理中..."); self.preview_label.setText("處理中...")
+        self.status_label.setText(ui_text('處理中...')); self.preview_label.setText(ui_text('處理中...'))
         try: frame_count = int(self.frame_count_input.text())
-        except ValueError: self.status_label.setText("錯誤: 幀數必須是數字"); return
+        except ValueError: self.status_label.setText(ui_text('錯誤: 幀數必須是數字')); return
         self.thread = QThread(); self.worker = VideoProcessor(file_path, frame_count); self.worker.moveToThread(self.thread)
         self.thread.started.connect(self.worker.run); self.worker.finished.connect(self.on_processing_finished); self.worker.error.connect(self.on_processing_error); self.worker.progress.connect(self.add_thumbnail)
         self.thread.start()
@@ -122,7 +123,7 @@ class MainWindow(QMainWindow):
     def add_thumbnail(self, data): self.all_thumbnail_data.append(data)
     @Slot()
     def on_processing_finished(self):
-        self.status_label.setText("處理完成"); self.thread.quit(); self.refresh_grid_display()
+        self.status_label.setText(ui_text('處理完成')); self.thread.quit(); self.refresh_grid_display()
 
     @Slot()
     def refresh_grid_display(self, button_or_value=None):
@@ -176,26 +177,26 @@ class MainWindow(QMainWindow):
     @Slot()
     def update_selection_count(self):
         count = len(self.list_widget.selectedItems())
-        self.selection_label.setText(f"已選取 {count} 張")
+        self.selection_label.setText(ui_text('已選取 {} 張').format(f'{count}'))
 
     @Slot()
     def deselect_all(self):
         self.list_widget.clearSelection()
     
     @Slot(str)
-    def on_processing_error(self, error_msg): self.status_label.setText(f"錯誤: {error_msg}"); self.thread.quit()
+    def on_processing_error(self, error_msg): self.status_label.setText(ui_text('錯誤: {}').format(f'{error_msg}')); self.thread.quit()
     
     def export_selected(self):
         selected_items = self.list_widget.selectedItems()
-        if not selected_items: self.status_label.setText("錯誤: 未選取任何圖片"); return
-        if not (output_dir := QFileDialog.getExistingDirectory(self, "請選擇儲存位置")): return
+        if not selected_items: self.status_label.setText(ui_text('錯誤: 未選取任何圖片')); return
+        if not (output_dir := QFileDialog.getExistingDirectory(self, ui_text('請選擇儲存位置'))): return
         count = 0
         try:
             for item in selected_items:
                 data = item.data(Qt.ItemDataRole.UserRole)
                 data["image"].save(os.path.join(output_dir, f"frame_{data['frame_num']}.jpg"), "JPEG"); count += 1
-            self.status_label.setText(f"成功儲存 {count} 張圖片！")
-        except Exception as e: self.status_label.setText(f"儲存失敗: {e}")
+            self.status_label.setText(ui_text('成功儲存 {} 張圖片！').format(f'{count}'))
+        except Exception as e: self.status_label.setText(ui_text('儲存失敗: {}').format(f'{e}'))
             
     def closeEvent(self, event):
         if self.thread and self.thread.isRunning(): self.worker.stop(); self.thread.quit(); self.thread.wait()
