@@ -12,6 +12,11 @@ Drop a clip into Vi-Las to compare the last few frames side by side. If a subjec
 
 **[Download the source code](https://github.com/baphont/Vi-Las/archive/refs/heads/main.zip)**
 
+> [!NOTE]
+> **The EXE takes longer to start the first time.** On first launch and after each update, the app extracts the required components to `%LOCALAPPDATA%\JC.WORK\Runtime`. Later launches reuse those local files without extracting them again.
+>
+> The single-file Windows x64 EXE runs without a separate installation of Python or FreeCAD. Only follow the Python and dependency setup instructions below if you run from source.
+
 ## Window controls
 
 Drag the empty space at the top to move the window. Double-click there to maximize or restore it, or right-click for the window menu. Use × to close the app and the buttons at the bottom left to change themes.
@@ -49,3 +54,10 @@ python -m pip install "opencv-python-headless>=4.7.0" "PySide6>=6.5.0"
 Start with a clip under 30 seconds. If Windows displays a warning when you open an EXE, verify its source before continuing. The JC.WORK logo in the lower right opens the author’s links.
 
 [Tori Kira · More tools](https://link.jc-factory.net/)
+
+To build a Windows x64 EXE, install the dependencies above and run
+
+```powershell
+python -m pip install "pyinstaller>=6,<7" Pillow
+python build.py
+```

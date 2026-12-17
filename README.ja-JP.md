@@ -12,6 +12,11 @@
 
 **[ソースコードをダウンロード](https://github.com/baphont/Vi-Las/archive/refs/heads/main.zip)**
 
+> [!NOTE]
+> **EXE 版は初回の起動に少し時間がかかります。** 初回と更新後の最初の起動時に、必要なファイルを `%LOCALAPPDATA%\JC.WORK\Runtime` に展開します。次回からは展開済みのファイルをそのまま使うため、毎回展開する必要はありません。
+>
+> Windows x64 版は EXE ファイル 1 つで起動でき、Python や FreeCAD を別途インストールする必要はありません。ソースコードから実行する場合のみ、以下の手順で Python と依存パッケージを用意してください。
+
 ## ウィンドウの操作
 
 上部の余白をドラッグして移動、ダブルクリックで最大化・元のサイズに戻す、右クリックでメニューを表示できます。右上の × で閉じます。配色は左下で切り替えられます。
@@ -49,3 +54,10 @@ python -m pip install "opencv-python-headless>=4.7.0" "PySide6>=6.5.0"
 まずは 30 秒以内の短い動画でお試しください。Windows で EXE の起動時に警告が出たら、入手元を確認してください。右下の JC.WORK ロゴから作者のリンク集を開けます。
 
 [Tori Kira · その他のツール](https://link.jc-factory.net/)
+
+Windows x64 で EXE を作成するには、上記の依存パッケージをインストールしてから実行します。
+
+```powershell
+python -m pip install "pyinstaller>=6,<7" Pillow
+python build.py
+```
