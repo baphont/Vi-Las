@@ -1,6 +1,6 @@
 **繁體中文（台灣）** · [English (US)](README.en-US.md) · [日本語](README.ja-JP.md)
 
-# Vi-Las｜JC.WORK
+# Vi-Las｜JC.WAAKU
 
 影片尾幀擷取
 
@@ -56,7 +56,7 @@ python -m pip install "opencv-python-headless>=4.7.0" "PySide6>=6.5.0"
 
 </details>
 
-建議先用 30 秒內的短片。Windows 開啟 EXE 時可能顯示安全提示，請先確認檔案來源。有問題可從程式右下角的 JC.WORK 連結詢問。
+建議先用 30 秒內的短片。Windows 開啟 EXE 時可能顯示安全提示，請先確認檔案來源。有問題可從程式右下角的 JC.WAAKU 連結詢問。
 
 ---
 

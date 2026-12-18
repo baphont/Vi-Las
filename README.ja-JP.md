@@ -1,6 +1,6 @@
 [繁體中文（台灣）](README.md) · [English (US)](README.en-US.md) · **日本語**
 
-# Vi-Las｜JC.WORK
+# Vi-Las｜JC.WAAKU
 
 動画の末尾からフレームを切り出すツール
 
@@ -51,7 +51,7 @@ python Vi-Las.py
 python -m pip install "opencv-python-headless>=4.7.0" "PySide6>=6.5.0"
 ```
 
-まずは 30 秒以内の短い動画でお試しください。Windows で EXE の起動時に警告が出たら、入手元を確認してください。右下の JC.WORK ロゴから作者のリンク集を開けます。
+まずは 30 秒以内の短い動画でお試しください。Windows で EXE の起動時に警告が出たら、入手元を確認してください。右下の JC.WAAKU ロゴから作者のリンク集を開けます。
 
 [Tori Kira · その他のツール](https://link.jc-factory.net/)
 

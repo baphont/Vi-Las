@@ -50,7 +50,7 @@ class MainWindow(QMainWindow):
         super().__init__()
         from PySide6.QtGui import QIcon as BrandIcon
         self.setWindowIcon(BrandIcon(str(Path(__file__).resolve().parent / "docs" / "jc-display.png")))
-        self.setWindowTitle("Vi-Las｜JC.WORK"); self.setGeometry(100, 100, 1350, 800); self.setAcceptDrops(True)
+        self.setWindowTitle("Vi-Las｜JC.WAAKU"); self.setGeometry(100, 100, 1350, 800); self.setAcceptDrops(True)
         self.setup_ui()
         from jc_theme import install
         install(self,"Vi-Las")

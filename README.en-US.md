@@ -1,6 +1,6 @@
 [繁體中文（台灣）](README.md) · **English (US)** · [日本語](README.ja-JP.md)
 
-# Vi-Las｜JC.WORK
+# Vi-Las｜JC.WAAKU
 
 Extract frames from the end of a video
 
@@ -51,7 +51,7 @@ To install the dependencies manually, run this command.
 python -m pip install "opencv-python-headless>=4.7.0" "PySide6>=6.5.0"
 ```
 
-Start with a clip under 30 seconds. If Windows displays a warning when you open an EXE, verify its source before continuing. The JC.WORK logo in the lower right opens the author’s links.
+Start with a clip under 30 seconds. If Windows displays a warning when you open an EXE, verify its source before continuing. The JC.WAAKU logo in the lower right opens the author’s links.
 
 [Tori Kira · More tools](https://link.jc-factory.net/)
 
