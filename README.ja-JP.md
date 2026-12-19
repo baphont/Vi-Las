@@ -1,10 +1,14 @@
+# Vi-Las｜動画の末尾からフレームを抽出
+
+Vi-Las は動画の末尾のフレームを一覧表示します。複数のフレームを選び、元の解像度のまま個別の JPG 画像として一括保存できます。AI で動画を分けて生成するときは、前の動画の末尾から選んだ画像を次の動画の開始画像に使うと、映像が自然につながります。
+
 [繁體中文（台灣）](README.md) · [English (US)](README.en-US.md) · **日本語**
 
-# Vi-Las｜JC.WAAKU
-
-Vi-Las は動画の末尾のフレームを一覧表示します。見比べて選んだフレームを、元の解像度のまま 個別の JPG ファイルとして一括保存できます。
-
 ![Vi-Las](docs/vi-banner.svg)
+
+## Windows x64 版のダウンロード
+
+v1.2.3　·　[Vi-Las.exe](https://github.com/baphont/Vi-Las/releases/download/v1.2.3/Vi-Las.exe)
 
 ## フレームを選んで保存する
 

@@ -1,10 +1,14 @@
+# Vi-Las | Extract the last frames of a video
+
+Vi-Las shows the last frames of a video side by side. You can select several at once and save each as a full-resolution JPG. When generating an AI video in segments, use a frame from the end of one clip as the starting image for the next to help the scenes match.
+
 [繁體中文（台灣）](README.md) · **English (US)** · [日本語](README.ja-JP.md)
 
-# Vi-Las｜JC.WAAKU
-
-Vi-Las displays the last frames of a video side by side. You can save several frames at once as individual JPGs at the original resolution.
-
 ![Vi-Las](docs/vi-banner.svg)
+
+## Windows x64 downloads
+
+v1.2.3　·　[Vi-Las.exe](https://github.com/baphont/Vi-Las/releases/download/v1.2.3/Vi-Las.exe)
 
 ## Choose and save frames
 

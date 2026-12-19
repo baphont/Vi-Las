@@ -1,10 +1,14 @@
+# Vi-Las｜影片尾幀擷取
+
+Vi-Las 會列出影片最後幾幀，讓你逐張比較，一次選取多張畫面存成原始解析度的 JPG。分段生成 AI 影片時，可以用上一段的尾幀當下一段的起始圖，讓兩段畫面接得更自然。
+
 **繁體中文（台灣）** · [English (US)](README.en-US.md) · [日本語](README.ja-JP.md)
 
-# Vi-Las｜JC.WAAKU
-
-Vi-Las 會自動列出影片最後幾幀，方便逐張比較。選中的畫面可以一次存成多張 JPG，保留原始解析度。
-
 ![Vi-Las 影片尾幀擷取](docs/vi-banner.svg)
+
+## Windows x64 下載
+
+v1.2.3　·　[Vi-Las.exe](https://github.com/baphont/Vi-Las/releases/download/v1.2.3/Vi-Las.exe)
 
 ## 挑選與儲存
 
