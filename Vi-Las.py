@@ -204,6 +204,8 @@ class MainWindow(QMainWindow):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv)
+    from jc_font import install_font
+    install_font(app)
     window = MainWindow()
     window.show()
     sys.exit(app.exec())
