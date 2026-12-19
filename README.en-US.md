@@ -2,13 +2,13 @@
 
 # Vi-Las｜JC.WAAKU
 
-Drop a video into Vi-Las to see its last 30 frames. Click the frames you want to keep, then click **Save selected** to save each one as a JPG.
+Vi-Las displays the last frames of a video side by side. You can save several frames at once as individual JPGs at the original resolution.
 
 ![Vi-Las](docs/vi-banner.svg)
 
 ## Choose and save frames
 
-1. The last frame appears first. To see earlier frames, enter a larger number in **Last** and click **Refresh**.
+1. Drop a video into the window. The last 30 frames appear in reverse order. To see earlier frames, enter a larger number in **Last** and click **Refresh**.
 2. Switch between **Forward** and **Reverse** to change the order. **Per row** shows one to six frames per row.
 3. Click **Save selected** and choose a destination folder.
 
