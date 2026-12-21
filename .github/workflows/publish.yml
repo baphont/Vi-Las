@@ -1,0 +1,45 @@
+name: Publish verified Windows release v1.2.4
+on:
+  push:
+    branches: [publish-v1.2.4-fold]
+permissions:
+  contents: write
+jobs:
+  publish:
+    if: github.repository == 'baphont/Vi-Las' && github.actor == 'baphont'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check the release SHA-256 and upload the verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: baphont/Vi-Las
+        shell: bash
+        run: |
+          set -euo pipefail
+          gh release download v1.2.3 --pattern Vi-Las.exe
+          echo '783ea1e12d3017c186b5c05698b10cbb10e18bc257ed7eb59c9419ee9eae4281  Vi-Las.exe' | sha256sum --check -
+          gh api repos/baphont/Vi-Las/git/blobs/8a5cd9221fed8655e9020566f92a46c82ac455a8 --jq .content | base64 -d > Vi-Las.exe.delta.gz
+          echo '3419fc5895a683bea4809096a170c3b43de92d88324c364ca3aa45d6cf9e138e  Vi-Las.exe.delta.gz' | sha256sum --check -
+          gzip -dc Vi-Las.exe.delta.gz | git apply --no-index --binary -p2
+          echo '3b4ad6eef6f5fb98230374e1e34a3600e6a38fcd7595bb9568318e68666257ab  Vi-Las.exe' | sha256sum --check -
+          cat > notes.md <<'ENDNOTES'
+          Vi-Las 會列出影片最後幾幀，讓你逐張比較，一次選取多張畫面存成原始解析度的 JPG。分段生成 AI 影片時，可以用上一段的尾幀當下一段的起始圖，讓兩段畫面接得更自然。
+          
+          ### 擷取片尾畫面
+          
+          預設顯示最後 30 幀。可以往前查看更多畫面，存下的圖片會保留原片的幀號。
+          
+          **[下載 Vi-Las.exe](https://github.com/baphont/Vi-Las/releases/download/v1.2.4/Vi-Las.exe)**
+          
+          ---
+          
+          適用於 Windows 64 位元，下載後直接開啟，免安裝。首次啟動或更新後第一次開啟時，需要稍等程式解壓。
+          
+          [使用說明與畫面預覽](https://github.com/baphont/Vi-Las/blob/v1.2.4/README.md) · [原始碼](https://github.com/baphont/Vi-Las/archive/refs/tags/v1.2.4.zip)
+          
+          本版更新內建的 [WAAKU Fold 0.225](https://github.com/baphont/WAAKU-Fold/releases/tag/v0.225) 字型，調整 S、5 和全形 Ｓ、５ 的筆畫，字寬和軟體功能不變。
+          
+          執行檔尚未簽署，可在下方 Assets 核對 SHA-256。
+          ENDNOTES
+          gh release create v1.2.4 Vi-Las.exe --target 18eec1cf0d4028e6bb070e8f1063632d0f7dd481 --title 'Vi-Las 1.2.4｜影片尾幀擷取' --notes-file notes.md
