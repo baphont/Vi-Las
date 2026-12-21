@@ -8,7 +8,7 @@ Vi-Las は動画の末尾のフレームを一覧表示します。複数のフ�
 
 ## Windows x64 版のダウンロード
 
-v1.2.3　·　[Vi-Las.exe](https://github.com/baphont/Vi-Las/releases/download/v1.2.3/Vi-Las.exe)
+v1.2.4　·　[Vi-Las.exe](https://github.com/baphont/Vi-Las/releases/download/v1.2.4/Vi-Las.exe)
 
 ## フレームを選んで保存する
 

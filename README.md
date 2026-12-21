@@ -8,7 +8,7 @@ Vi-Las 會列出影片最後幾幀，讓你逐張比較，一次選取多張畫�
 
 ## Windows x64 下載
 
-v1.2.3　·　[Vi-Las.exe](https://github.com/baphont/Vi-Las/releases/download/v1.2.3/Vi-Las.exe)
+v1.2.4　·　[Vi-Las.exe](https://github.com/baphont/Vi-Las/releases/download/v1.2.4/Vi-Las.exe)
 
 ## 挑選與儲存
 

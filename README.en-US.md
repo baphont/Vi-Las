@@ -8,7 +8,7 @@ Vi-Las shows the last frames of a video side by side. You can select several at 
 
 ## Windows x64 downloads
 
-v1.2.3　·　[Vi-Las.exe](https://github.com/baphont/Vi-Las/releases/download/v1.2.3/Vi-Las.exe)
+v1.2.4　·　[Vi-Las.exe](https://github.com/baphont/Vi-Las/releases/download/v1.2.4/Vi-Las.exe)
 
 ## Choose and save frames
 
